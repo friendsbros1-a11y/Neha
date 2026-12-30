@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year ❤️</title>
+<meta name="claude:search" content="A New Year greeting card. Tap the envelope to read a love letter, then tap again to see a 3D bouquet of roses that turns under your finger. Deep plum night with blush pink and gold.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);--night:#2a0f2e;--deep:#12061a;--blush:#ffc2d1;--gold:#f3cf8a;--paper:#fff6ee;--ink:#4a1730}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 30%,var(--night),var(--deep) 75%);background-color:var(--deep);color:var(--blush);font-family:'Cormorant Garamond',Georgia,serif;text-align:center;overflow-x:hidden}
+.scene{display:none;min-height:100%;padding:24px 18px;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:in 1s both}
+.scene.on{display:flex}
+@keyframes in{from{opacity:0;transform:perspective(900px) rotateX(25deg) scale(.9)}}
+h1{font:400 clamp(2.6rem,12vw,4.2rem)/1.15 'Great Vibes',cursive;margin:0;color:var(--gold);text-shadow:0 3px 0 #8a4a55,0 8px 20px #000}
+button{font:600 1.15rem 'Cormorant Garamond',Georgia,serif;cursor:pointer;border:0;border-radius:40px;padding:13px 28px;background:var(--blush);color:var(--ink);box-shadow:0 6px 0 #a8516b,0 14px 24px #0008}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #a8516b}
+#env{all:unset;cursor:pointer;width:min(300px,82vw);aspect-ratio:3/2;position:relative;border-radius:10px;background:#e99ab0;box-shadow:0 30px 40px #000a;animation:float 4s ease-in-out infinite}
+#env:focus-visible{outline:3px solid var(--gold)}
+@keyframes float{0%,100%{transform:perspective(700px) rotateY(-12deg) rotateX(8deg)}50%{transform:perspective(700px) rotateY(12deg) rotateX(2deg) translateY(-12px)}}
+#env i{position:absolute;inset:0;border-radius:10px;background:#f6b5c6;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+#env b{position:absolute;inset:0;background:#d97b97;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .7s}
+#env span{position:absolute;left:50%;top:52%;translate:-50% -50%;font-size:2.6rem}
+#env.open b{transform:perspective(500px) rotateX(180deg)}
+.paper{max-width:560px;background:var(--paper);color:var(--ink);border-radius:8px;padding:28px 24px;text-align:left;font-size:1.28rem;line-height:1.65;box-shadow:0 2px 0 #e8cfc4,0 6px 0 #d9b8b0,0 28px 44px #000a}
+.paper h2{font:400 2.5rem 'Great Vibes',cursive;margin:0 0 10px;text-align:center}
+#stage{width:100%;max-width:520px;height:min(60vh,520px);touch-action:none;cursor:grab;font-size:4rem}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<section class="scene on" id="s1">
+ <h1>Happy New Year<br>NEHA ❤️</h1>
+ <button id="env" aria-label="Open your letter"><i></i><b></b><span>❤️</span></button>
+ <div>Tap the envelope</div>
+</section>
+<section class="scene" id="s2">
+ <article class="paper">
+  <h2>NEHA ❤️</h2>
+  As this new year begins, there's only one name I wish to carry in my heart, and that's you NEHA❤️. I don't know what this year has planned for us, what beautiful moments or difficult days might come our way, but one thing I know for sure is that I want you to be a part of it all. I want to begin my mornings with thoughts of you, share my happiest moments with you, and be there for you even on the days when life feels a little heavy. If I could make just one wish for this new year, it would be to see you happy, to see you achieve everything your heart desires, and to make more beautiful memories together. I don't need a perfect year,I just want a year where we grow closer, understand each other a little more, and never run out of reasons to smile. And if there's one name I want my year to begin with and hopefully end with too, it's yours Neha❤️
+ </article>
+ <button id="go">Tap for your roses 🌹</button>
+</section>
+<section class="scene" id="s3">
+ <h1>For you, Neha ❤️</h1>
+ <div id="stage"></div>
+ <div>Drag to turn your roses</div>
+ <button id="back">Read the letter again</button>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+let built=false;
+$('env').onclick=()=>{$('env').classList.add('open');setTimeout(()=>show('s2'),800)};
+$('back').onclick=()=>show('s2');
+$('go').onclick=()=>{show('s3');hearts();if(!built){built=true;try{bouquet()}catch(e){$('stage').textContent='🌹🌹🌹🌹🌹🌹🌹'}}};
+function hearts(){for(let i=0;i<24;i++){const h=document.createElement('div');h.className='heart';h.textContent=i%3?'❤️':'✨';h.style.left=Math.random()*95+'vw';h.style.animationDuration=3+Math.random()*4+'s';document.body.append(h);setTimeout(()=>h.remove(),7500)}}
+function bouquet(){
+ const T=THREE,box=$('stage'),W=box.clientWidth,H=box.clientHeight;
+ const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H);box.append(r.domElement);
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(40,W/H,.1,100);
+ const d=Math.max(12,8.5/(W/H));cam.position.set(0,d*.4,d);cam.lookAt(0,0,0);
+ scene.add(new T.HemisphereLight(0xffe4ec,0x301020,.85));
+ const sun=new T.DirectionalLight(0xffffff,.65);sun.position.set(3,6,5);scene.add(sun);
+ const g=new T.Group();scene.add(g);
+ const mat=c=>new T.MeshStandardMaterial({color:c,side:T.DoubleSide,roughness:.65});
+ const green=mat(0x2f7a43),reds=[0xc8102e,0xe0304e,0xa50b28,0xf06a86].map(mat);
+ // one curved, cupped petal
+ function petal(rad,h,arc,flare){
+  const geo=new T.PlaneGeometry(1,1,10,8),p=geo.attributes.position;
+  for(let i=0;i<p.count;i++){
+   const u=p.getX(i),v=p.getY(i)+.5;
+   const a=u*arc*Math.sin(Math.PI*(.15+v*.7));
+   const R=rad*(.25+.75*Math.sin(v*Math.PI/2))+flare*v*v*v;
+   p.setXYZ(i,Math.sin(a)*R,v*h*(1-u*u*.7),Math.cos(a)*R);
+  }
+  geo.computeVertexNormals();return geo;
+ }
+ function rose(m){
+  const f=new T.Group();
+  for(let i=0;i<18;i++){
+   const k=i/17;
+   const q=new T.Mesh(petal(.12+k*.62,.75-k*.15,2+(1-k),k*k*.3),m);
+   q.rotation.y=i*2.4;q.position.y=-k*.08;f.add(q);
+  }
+  return f;
+ }
+ function tube(a,b,rad,m){
+  const d=b.clone().sub(a),c=new T.Mesh(new T.CylinderGeometry(rad,rad,d.length(),6),m);
+  c.position.copy(a).add(b).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());g.add(c);
+ }
+ const tie=new T.Vector3(0,-1.7,0),up=new T.Vector3(0,1,0);
+ [[0,0,1],[6,1.25,0],[11,2.3,.53]].forEach(([n,rad,off],ring)=>{
+  for(let i=0;i<(n||1);i++){
+   const a=(i+off)/(n||1)*Math.PI*2;
+   const pos=new T.Vector3(Math.cos(a)*rad,1.6-ring*.5,Math.sin(a)*rad);
+   const f=rose(reds[(i+ring)%4]);f.position.copy(pos);
+   f.quaternion.setFromUnitVectors(up,pos.clone().sub(tie).normalize());g.add(f);
+   tube(tie,pos,.05,green);tube(tie,new T.Vector3(-pos.x*.25,-3.4,-pos.z*.25),.05,green);
+  }
+ });
+ const white=mat(0xfff3f0),dot=new T.SphereGeometry(.07,8,6);
+ for(let i=0;i<90;i++){const a=i*2.4,R=1+Math.random()*2,s=new T.Mesh(dot,white);s.position.set(Math.cos(a)*R,1.5-R*.45+Math.random()*.5,Math.sin(a)*R);g.add(s)}
+ const wrap=new T.Mesh(new T.CylinderGeometry(2.15,.4,2.7,14,1,true),mat(0xf7c6d4));wrap.material.flatShading=true;wrap.position.y=-1;g.add(wrap);
+ const gold=mat(0xf3cf8a);
+ const band=new T.Mesh(new T.TorusGeometry(.56,.11,8,28),gold);band.rotation.x=Math.PI/2;band.position.y=-2;g.add(band);
+ [-1,1].forEach(s=>{const l=new T.Mesh(new T.TorusGeometry(.33,.09,8,20),gold);l.position.set(s*.35,-2,.65);l.rotation.z=s*.4;l.scale.y=.6;g.add(l);tube(new T.Vector3(0,-2,.65),new T.Vector3(s*.55,-3,.85),.07,gold)});
+ let drag=false,x=0,spin=.006;
+ box.onpointerdown=e=>{drag=true;x=e.clientX;box.setPointerCapture(e.pointerId)};
+ box.onpointermove=e=>{if(drag){g.rotation.y+=(e.clientX-x)*.01;x=e.clientX}};
+ box.onpointerup=box.onpointercancel=()=>drag=false;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)spin=0;
+ (function loop(){if(!drag)g.rotation.y+=spin;r.render(scene,cam);requestAnimationFrame(loop)})();
+}
+</script>
+</body>
+</html>
